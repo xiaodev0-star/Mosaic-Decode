@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620"><title>Kernel fusion, KV compaction, CUDA Graph replay and two-stage argmax</title><rect width="100%" height="100%" fill="white"/>
+<rect x="32" y="24" width="5" height="21" fill="#106f6a"/>
+<text x="48" y="43" font-family="Times New Roman, serif" font-size="24" font-weight="600" fill="#202b37" text-anchor="start" letter-spacing="0">Fused kernels</text>
+<rect x="531" y="24" width="5" height="21" fill="#106f6a"/>
+<text x="547" y="43" font-family="Times New Roman, serif" font-size="24" font-weight="600" fill="#202b37" text-anchor="start" letter-spacing="0">Static KV cache</text>
+<rect x="32" y="327" width="5" height="21" fill="#106f6a"/>
+<text x="48" y="346" font-family="Times New Roman, serif" font-size="24" font-weight="600" fill="#202b37" text-anchor="start" letter-spacing="0">CUDA Graph replay</text>
+<rect x="531" y="327" width="5" height="21" fill="#106f6a"/>
+<text x="547" y="346" font-family="Times New Roman, serif" font-size="24" font-weight="600" fill="#202b37" text-anchor="start" letter-spacing="0">Two-stage CUDA argmax</text>
+<path d="M500 23 L500 589" stroke="#d2dce6" stroke-width="1.3"/>
+<path d="M30 303 L970 303" stroke="#d2dce6" stroke-width="1.3"/>
+<rect x="45" y="131" width="404" height="17" rx="8" fill="#dde4ec" stroke="#8494ad"/>
+<circle cx="55" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="55" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="73" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="73" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="91" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="91" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="109" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="109" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="127" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="127" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="145" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="145" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="163" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="163" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="181" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="181" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="199" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="199" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="217" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="217" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="235" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="235" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="253" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="253" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="271" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="271" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="289" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="289" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="307" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="307" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="325" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="325" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="343" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="343" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="361" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="361" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="379" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="379" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="397" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="397" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="415" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="415" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="433" cy="139" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="433" cy="139" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<rect x="45" y="233" width="242" height="17" rx="8" fill="#dde4ec" stroke="#8494ad"/>
+<circle cx="55" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="55" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="73" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="73" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="91" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="91" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="109" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="109" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="127" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="127" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="145" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="145" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="163" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="163" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="181" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="181" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="199" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="199" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="217" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="217" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="235" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="235" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="253" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="253" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<circle cx="271" cy="241" r="5" fill="white" stroke="#92a0b4" stroke-width="1.3"/>
+<circle cx="271" cy="241" r="1.8" fill="#66727e" stroke="none" stroke-width="1"/>
+<g transform="translate(58 85)">
+<path d="M0 0H100V15C125 -1 125 47 100 31V46H0Z" fill="#344c82" stroke="white" stroke-width="1.3" stroke-linejoin="round"/>
+</g>
+<g transform="translate(58 79)">
+<path d="M0 0H100V15C125 -1 125 47 100 31V46H0Z" fill="#526fa9" stroke="white" stroke-width="1.3" stroke-linejoin="round"/>
+</g>
+<text x="108" y="108" font-family="Times New Roman, serif" font-size="17" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">RoPE</text>
+<g transform="translate(203 85)">
+<path d="M0 0H100V14H88V32H100V46H0V31H-10V15H0Z" fill="#8494ad" stroke="white" stroke-width="1.3" stroke-linejoin="round"/>
+</g>
+<g transform="translate(203 79)">
+<path d="M0 0H100V14H88V32H100V46H0V31H-10V15H0Z" fill="#bdc9da" stroke="white" stroke-width="1.3" stroke-linejoin="round"/>
+</g>
+<text x="253" y="108" font-family="Times New Roman, serif" font-size="17" font-weight="700" fill="#202b37" text-anchor="middle" letter-spacing="0">VRAM</text>
+<g transform="translate(325 85)">
+<path d="M0 0H111V46H0V31C25 47 25 -1 0 15Z" fill="#06635f" stroke="white" stroke-width="1.3" stroke-linejoin="round"/>
+</g>
+<g transform="translate(325 79)">
+<path d="M0 0H111V46H0V31C25 47 25 -1 0 15Z" fill="#198e87" stroke="white" stroke-width="1.3" stroke-linejoin="round"/>
+</g>
+<text x="390" y="108" font-family="Times New Roman, serif" font-size="17" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">KV write</text>
+<g transform="translate(58 187)">
+<path d="M0 0H100V15C125 -1 125 47 100 31V46H0Z" fill="#344c82" stroke="white" stroke-width="1.3" stroke-linejoin="round"/>
+</g>
+<g transform="translate(58 181)">
+<path d="M0 0H100V15C125 -1 125 47 100 31V46H0Z" fill="#526fa9" stroke="white" stroke-width="1.3" stroke-linejoin="round"/>
+</g>
+<text x="108" y="210" font-family="Times New Roman, serif" font-size="17" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">RoPE</text>
+<g transform="translate(158 187)">
+<path d="M0 0H111V46H0V31C25 47 25 -1 0 15Z" fill="#06635f" stroke="white" stroke-width="1.3" stroke-linejoin="round"/>
+</g>
+<g transform="translate(158 181)">
+<path d="M0 0H111V46H0V31C25 47 25 -1 0 15Z" fill="#198e87" stroke="white" stroke-width="1.3" stroke-linejoin="round"/>
+</g>
+<path d="M158 196 C183 180 183 228 158 212Z" fill="#526fa9" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<text x="223" y="210" font-family="Times New Roman, serif" font-size="17" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">KV write</text>
+<path d="M151 152 L151 175" stroke="#66727e" stroke-width="2"/>
+<polygon points="146,168 151,175 156,168" fill="#66727e" stroke="#66727e" stroke-width="1" stroke-linejoin="round"/>
+<text x="247" y="282" font-family="Times New Roman, serif" font-size="18" font-weight="400" fill="#66727e" text-anchor="middle" letter-spacing="0">Skip the intermediate memory round trip</text>
+<polygon points="536,91 543,85 592,85 585,91" fill="#91a9da" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="585,91 592,85 592,123 585,129" fill="#344c82" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="536" y="91" width="49" height="38" fill="#526fa9"/>
+<text x="560.5" y="116.0" font-family="Times New Roman, serif" font-size="15" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">prefix</text>
+<polygon points="597,91 604,85 653,85 646,91" fill="#62c6bc" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="646,91 653,85 653,123 646,129" fill="#06635f" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="597" y="91" width="49" height="38" fill="#198e87"/>
+<text x="621.5" y="116.0" font-family="Times New Roman, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">R</text>
+<polygon points="658,91 665,85 714,85 707,91" fill="#e6ecf4" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="707,91 714,85 714,123 707,129" fill="#8494ad" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="658" y="91" width="49" height="38" fill="#bdc9da"/>
+<text x="682.5" y="116.0" font-family="Times New Roman, serif" font-size="20" font-weight="700" fill="#202b37" text-anchor="middle" letter-spacing="0">A</text>
+<polygon points="719,91 726,85 775,85 768,91" fill="#62c6bc" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="768,91 775,85 775,123 768,129" fill="#06635f" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="719" y="91" width="49" height="38" fill="#198e87"/>
+<text x="743.5" y="116.0" font-family="Times New Roman, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">B</text>
+<polygon points="780,91 787,85 836,85 829,91" fill="#e6ecf4" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="829,91 836,85 836,123 829,129" fill="#8494ad" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="780" y="91" width="49" height="38" fill="#bdc9da"/>
+<text x="804.5" y="116.0" font-family="Times New Roman, serif" font-size="20" font-weight="700" fill="#202b37" text-anchor="middle" letter-spacing="0">C</text>
+<polygon points="841,91 848,85 897,85 890,91" fill="#e6ecf4" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="890,91 897,85 897,123 890,129" fill="#8494ad" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="841" y="91" width="49" height="38" fill="#bdc9da"/>
+<text x="865.5" y="116.0" font-family="Times New Roman, serif" font-size="20" font-weight="700" fill="#202b37" text-anchor="middle" letter-spacing="0">D</text>
+<polygon points="902,91 909,85 958,85 951,91" fill="#62c6bc" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="951,91 958,85 958,123 951,129" fill="#06635f" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="902" y="91" width="49" height="38" fill="#198e87"/>
+<text x="926.5" y="116.0" font-family="Times New Roman, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">E</text>
+<polygon points="536,206 543,200 592,200 585,206" fill="#91a9da" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="585,206 592,200 592,238 585,244" fill="#344c82" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="536" y="206" width="49" height="38" fill="#526fa9"/>
+<text x="560.5" y="231.0" font-family="Times New Roman, serif" font-size="15" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">prefix</text>
+<polygon points="597,206 604,200 653,200 646,206" fill="#62c6bc" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="646,206 653,200 653,238 646,244" fill="#06635f" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="597" y="206" width="49" height="38" fill="#198e87"/>
+<text x="621.5" y="231.0" font-family="Times New Roman, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">R</text>
+<polygon points="658,206 665,200 714,200 707,206" fill="#62c6bc" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="707,206 714,200 714,238 707,244" fill="#06635f" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="658" y="206" width="49" height="38" fill="#198e87"/>
+<text x="682.5" y="231.0" font-family="Times New Roman, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">B</text>
+<polygon points="719,206 726,200 775,200 768,206" fill="#62c6bc" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="768,206 775,200 775,238 768,244" fill="#06635f" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="719" y="206" width="49" height="38" fill="#198e87"/>
+<text x="743.5" y="231.0" font-family="Times New Roman, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">E</text>
+<rect x="780" y="206" width="49" height="38" fill="#f5f8fb" stroke="#94a5bf" stroke-dasharray="4 3"/>
+<rect x="841" y="206" width="49" height="38" fill="#f5f8fb" stroke="#94a5bf" stroke-dasharray="4 3"/>
+<rect x="902" y="206" width="49" height="38" fill="#f5f8fb" stroke="#94a5bf" stroke-dasharray="4 3"/>
+<path d="M561 134 C561 169 561 161 561 187" fill="none" stroke="#435c92" stroke-width="2" stroke-linejoin="round"/>
+<path d="M561 186 L561 195" stroke="#435c92" stroke-width="2"/>
+<polygon points="556,188 561,195 566,188" fill="#435c92" stroke="#435c92" stroke-width="1" stroke-linejoin="round"/>
+<path d="M622 134 C622 169 622 161 622 187" fill="none" stroke="#106f6a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M622 186 L622 195" stroke="#106f6a" stroke-width="2"/>
+<polygon points="617,188 622,195 627,188" fill="#106f6a" stroke="#106f6a" stroke-width="1" stroke-linejoin="round"/>
+<path d="M744 134 C744 169 683 161 683 187" fill="none" stroke="#106f6a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M683 186 L683 195" stroke="#106f6a" stroke-width="2"/>
+<polygon points="678,188 683,195 688,188" fill="#106f6a" stroke="#106f6a" stroke-width="1" stroke-linejoin="round"/>
+<path d="M927 134 C927 169 744 161 744 187" fill="none" stroke="#106f6a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M744 186 L744 195" stroke="#106f6a" stroke-width="2"/>
+<polygon points="739,188 744,195 749,188" fill="#106f6a" stroke="#106f6a" stroke-width="1" stroke-linejoin="round"/>
+<text x="894" y="187" font-family="Times New Roman, serif" font-size="17" font-weight="700" fill="#66727e" text-anchor="middle" letter-spacing="0">Free slots</text>
+<text x="752" y="282" font-family="Times New Roman, serif" font-size="18" font-weight="400" fill="#66727e" text-anchor="middle" letter-spacing="0">Keep the prefix and compact R, B, E</text>
+<polygon points="41,416 48,410 104,410 97,416" fill="#91a9da" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="97,416 104,410 104,441 97,447" fill="#344c82" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="41" y="416" width="56" height="31" fill="#526fa9"/>
+<text x="69.0" y="437.5" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">600</text>
+<path d="M110 429 L201 429" stroke="#435c92" stroke-width="2"/>
+<polygon points="193,424 201,429 193,434" fill="#435c92" stroke="#435c92" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="41,503 48,497 160,497 153,503" fill="#91a9da" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="153,503 160,497 160,528 153,534" fill="#344c82" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="41" y="503" width="112" height="31" fill="#526fa9"/>
+<text x="97.0" y="524.5" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">1,200</text>
+<path d="M166 516 L201 516" stroke="#435c92" stroke-width="2"/>
+<polygon points="193,511 201,516 193,521" fill="#435c92" stroke="#435c92" stroke-width="1" stroke-linejoin="round"/>
+<text x="41" y="390" font-family="Times New Roman, serif" font-size="17" font-weight="600" fill="#66727e" text-anchor="start" letter-spacing="0">Context length</text>
+<rect x="207" y="405" width="241" height="127" rx="12" fill="#f0f8f7" stroke="#80b8b2" stroke-width="1.5"/>
+<text x="327" y="431" font-family="Times New Roman, serif" font-size="19" font-weight="700" fill="#106f6a" text-anchor="middle" letter-spacing="0">2,048-token graph</text>
+<path d="M235 478 L294 456" stroke="#106f6a" stroke-width="2.6"/>
+<path d="M235 478 L294 501" stroke="#106f6a" stroke-width="2.6"/>
+<path d="M294 456 L353 478" stroke="#106f6a" stroke-width="2.6"/>
+<path d="M294 501 L353 478" stroke="#106f6a" stroke-width="2.6"/>
+<path d="M353 478 L411 478" stroke="#106f6a" stroke-width="2.6"/>
+<circle cx="235" cy="482" r="10" fill="#06635f" stroke="none" stroke-width="1"/>
+<circle cx="235" cy="478" r="10" fill="#198e87" stroke="white" stroke-width="1.6"/>
+<circle cx="294" cy="460" r="10" fill="#06635f" stroke="none" stroke-width="1"/>
+<circle cx="294" cy="456" r="10" fill="#198e87" stroke="white" stroke-width="1.6"/>
+<circle cx="294" cy="505" r="10" fill="#06635f" stroke="none" stroke-width="1"/>
+<circle cx="294" cy="501" r="10" fill="#198e87" stroke="white" stroke-width="1.6"/>
+<circle cx="353" cy="482" r="10" fill="#06635f" stroke="none" stroke-width="1"/>
+<circle cx="353" cy="478" r="10" fill="#198e87" stroke="white" stroke-width="1.6"/>
+<circle cx="411" cy="482" r="10" fill="#06635f" stroke="none" stroke-width="1"/>
+<circle cx="411" cy="478" r="10" fill="#198e87" stroke="white" stroke-width="1.6"/>
+<path d="M450 443 C489 448 489 509 452 515" fill="none" stroke="#106f6a" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="459,508 450,515 461,519" fill="#106f6a" stroke="#106f6a" stroke-width="1" stroke-linejoin="round"/>
+<text x="250" y="580" font-family="Times New Roman, serif" font-size="18" font-weight="400" fill="#66727e" text-anchor="middle" letter-spacing="0">Two requests, one captured graph</text>
+<polygon points="547,417 554,411 579,411 572,417" fill="#e6ecf4" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="572,417 579,411 579,432 572,438" fill="#8494ad" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="547" y="417" width="25" height="21" fill="#bdc9da"/>
+<text x="559.5" y="433.5" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#202b37" text-anchor="middle" letter-spacing="0"></text>
+<text x="560" y="459" font-family="Times New Roman, serif" font-size="16" font-weight="700" fill="#8494ad" text-anchor="middle" letter-spacing="0">A</text>
+<polygon points="580,389 587,383 612,383 605,389" fill="#91a9da" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="605,389 612,383 612,432 605,438" fill="#344c82" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="580" y="389" width="25" height="49" fill="#526fa9"/>
+<text x="592.5" y="419.5" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0"></text>
+<text x="593" y="459" font-family="Times New Roman, serif" font-size="16" font-weight="700" fill="#344c82" text-anchor="middle" letter-spacing="0">B</text>
+<polygon points="613,410 620,404 645,404 638,410" fill="#e6ecf4" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="638,410 645,404 645,432 638,438" fill="#8494ad" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="613" y="410" width="25" height="28" fill="#bdc9da"/>
+<text x="625.5" y="430.0" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#202b37" text-anchor="middle" letter-spacing="0"></text>
+<text x="626" y="459" font-family="Times New Roman, serif" font-size="16" font-weight="700" fill="#8494ad" text-anchor="middle" letter-spacing="0">C</text>
+<path d="M593 468 L593 484" stroke="#66727e" stroke-width="2"/>
+<polygon points="588,477 593,484 598,477" fill="#66727e" stroke="#66727e" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="557,494 564,488 634,488 627,494" fill="#91a9da" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="627,494 634,488 634,515 627,521" fill="#344c82" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="557" y="494" width="70" height="27" fill="#526fa9"/>
+<text x="592.0" y="513.5" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">B   7</text>
+<path d="M593 523 Q593 546 734 546" fill="none" stroke="#106f6a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="688,403 695,397 720,397 713,403" fill="#e6ecf4" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="713,403 720,397 720,432 713,438" fill="#8494ad" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="688" y="403" width="25" height="35" fill="#bdc9da"/>
+<text x="700.5" y="426.5" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#202b37" text-anchor="middle" letter-spacing="0"></text>
+<text x="701" y="459" font-family="Times New Roman, serif" font-size="16" font-weight="700" fill="#8494ad" text-anchor="middle" letter-spacing="0">D</text>
+<polygon points="721,424 728,418 753,418 746,424" fill="#e6ecf4" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="746,424 753,418 753,432 746,438" fill="#8494ad" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="721" y="424" width="25" height="14" fill="#bdc9da"/>
+<text x="733.5" y="437.0" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#202b37" text-anchor="middle" letter-spacing="0"></text>
+<text x="734" y="459" font-family="Times New Roman, serif" font-size="16" font-weight="700" fill="#8494ad" text-anchor="middle" letter-spacing="0">E</text>
+<polygon points="754,375 761,369 786,369 779,375" fill="#62c6bc" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="779,375 786,369 786,432 779,438" fill="#06635f" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="754" y="375" width="25" height="63" fill="#198e87"/>
+<text x="766.5" y="412.5" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0"></text>
+<text x="767" y="459" font-family="Times New Roman, serif" font-size="16" font-weight="700" fill="#06635f" text-anchor="middle" letter-spacing="0">F</text>
+<path d="M734 468 L734 484" stroke="#66727e" stroke-width="2"/>
+<polygon points="729,477 734,484 739,477" fill="#66727e" stroke="#66727e" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="698,494 705,488 775,488 768,494" fill="#62c6bc" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="768,494 775,488 775,515 768,521" fill="#06635f" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="698" y="494" width="70" height="27" fill="#198e87"/>
+<text x="733.0" y="513.5" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">F   9</text>
+<path d="M734 523 Q734 546 734 546" fill="none" stroke="#106f6a" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="829,396 836,390 861,390 854,396" fill="#91a9da" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="854,396 861,390 861,432 854,438" fill="#344c82" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="829" y="396" width="25" height="42" fill="#526fa9"/>
+<text x="841.5" y="423.0" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0"></text>
+<text x="842" y="459" font-family="Times New Roman, serif" font-size="16" font-weight="700" fill="#344c82" text-anchor="middle" letter-spacing="0">G</text>
+<polygon points="862,410 869,404 894,404 887,410" fill="#e6ecf4" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="887,410 894,404 894,432 887,438" fill="#8494ad" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="862" y="410" width="25" height="28" fill="#bdc9da"/>
+<text x="874.5" y="430.0" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#202b37" text-anchor="middle" letter-spacing="0"></text>
+<text x="875" y="459" font-family="Times New Roman, serif" font-size="16" font-weight="700" fill="#8494ad" text-anchor="middle" letter-spacing="0">H</text>
+<polygon points="895,417 902,411 927,411 920,417" fill="#e6ecf4" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="920,417 927,411 927,432 920,438" fill="#8494ad" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="895" y="417" width="25" height="21" fill="#bdc9da"/>
+<text x="907.5" y="433.5" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#202b37" text-anchor="middle" letter-spacing="0"></text>
+<text x="908" y="459" font-family="Times New Roman, serif" font-size="16" font-weight="700" fill="#8494ad" text-anchor="middle" letter-spacing="0">I</text>
+<path d="M875 468 L875 484" stroke="#66727e" stroke-width="2"/>
+<polygon points="870,477 875,484 880,477" fill="#66727e" stroke="#66727e" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="839,494 846,488 916,488 909,494" fill="#91a9da" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="909,494 916,488 916,515 909,521" fill="#344c82" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="839" y="494" width="70" height="27" fill="#526fa9"/>
+<text x="874.0" y="513.5" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">G   6</text>
+<path d="M875 523 Q875 546 734 546" fill="none" stroke="#106f6a" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M734 545 L734 558" stroke="#106f6a" stroke-width="2"/>
+<polygon points="729,551 734,558 739,551" fill="#106f6a" stroke="#106f6a" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="685,566 692,560 790,560 783,566" fill="#62c6bc" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="783,566 790,560 790,587 783,593" fill="#06635f" stroke="white" stroke-width="1" stroke-linejoin="round"/>
+<rect x="685" y="566" width="98" height="27" fill="#198e87"/>
+<text x="734.0" y="585.5" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">token F</text>
+</svg>

@@ -1,0 +1,15 @@
+/model/
+.venv/
+__pycache__/
+*.py[cod]
+*.dll
+*.cubin
+*.obj
+*.lib
+*.log
+.env*
+.cache/
+.vscode/
+.idea/
+/engine/assets/multi-layer640-bf16.safetensors
+/engine/assets/continuations.npy

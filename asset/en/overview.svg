@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="358" viewBox="0 0 1000 358"><title>Three successive target passes versus one parallel tree verification, illustrated for R, B, E</title><rect width="100%" height="100%" fill="white"/>
+<defs><linearGradient id="b" x2="0%" y2="100%"><stop offset="0.0%" stop-color="#91a9da"/><stop offset="50.0%" stop-color="#526fa9"/><stop offset="100.0%" stop-color="#344c82"/></linearGradient></defs>
+<defs><linearGradient id="bs" x2="0%" y2="100%"><stop offset="0.0%" stop-color="#526fa9"/><stop offset="50.0%" stop-color="#344c82"/><stop offset="100.0%" stop-color="#526fa9"/></linearGradient></defs>
+<defs><linearGradient id="g" x2="0%" y2="100%"><stop offset="0.0%" stop-color="#62c6bc"/><stop offset="50.0%" stop-color="#198e87"/><stop offset="100.0%" stop-color="#06635f"/></linearGradient></defs>
+<defs><linearGradient id="gs" x2="0%" y2="100%"><stop offset="0.0%" stop-color="#198e87"/><stop offset="50.0%" stop-color="#06635f"/><stop offset="100.0%" stop-color="#198e87"/></linearGradient></defs>
+<defs><linearGradient id="n" x2="0%" y2="100%"><stop offset="0.0%" stop-color="#e6ecf4"/><stop offset="50.0%" stop-color="#bdc9da"/><stop offset="100.0%" stop-color="#8494ad"/></linearGradient></defs>
+<defs><linearGradient id="ns" x2="0%" y2="100%"><stop offset="0.0%" stop-color="#bdc9da"/><stop offset="50.0%" stop-color="#8494ad"/><stop offset="100.0%" stop-color="#bdc9da"/></linearGradient></defs>
+<defs><linearGradient id="ice" x2="0%" y2="100%"><stop offset="0.0%" stop-color="#ffffff"/><stop offset="50.0%" stop-color="#f1f5fc"/><stop offset="100.0%" stop-color="#dbe5f5"/></linearGradient></defs>
+<defs><linearGradient id="jade" x2="0%" y2="100%"><stop offset="0.0%" stop-color="#ffffff"/><stop offset="50.0%" stop-color="#eefaf8"/><stop offset="100.0%" stop-color="#d2eee9"/></linearGradient></defs>
+<text x="248" y="39" font-family="Times New Roman, serif" font-size="27" font-weight="700" fill="#344c82" text-anchor="middle" letter-spacing="0">Autoregressive decoding</text>
+<text x="248" y="69" font-family="Times New Roman, serif" font-size="20" font-weight="400" fill="#202b37" text-anchor="middle" letter-spacing="0">Transformers</text>
+<text x="752" y="39" font-family="Times New Roman, serif" font-size="27" font-weight="700" fill="#06635f" text-anchor="middle" letter-spacing="0">Tree-parallel decoding</text>
+<text x="752" y="69" font-family="Times New Roman, serif" font-size="20" font-weight="400" fill="#202b37" text-anchor="middle" letter-spacing="0">Mosaic Decode</text>
+<path d="M500 21 L500 336" stroke="#d9e1ea" stroke-width="1.5"/>
+<path d="M74.4 155h73.6 q12 0 9 11 l-30.400000000000006 108q-3 11 -15 11H38q-12 0 -9 -11l30.400000000000006 -108q3 -11 15 -11Z" fill="#eff2f5" stroke="none" stroke-width="1.35"/>
+<path d="M74.4 150h73.6 q12 0 9 11 l-30.400000000000006 108q-3 11 -15 11H38q-12 0 -9 -11l30.400000000000006 -108q3 -11 15 -11Z" fill="#526fa9" stroke="#344c82" stroke-width="1.35"/>
+<path d="M74.4 146h73.6 q12 0 9 11 l-30.400000000000006 108q-3 11 -15 11H38q-12 0 -9 -11l30.400000000000006 -108q3 -11 15 -11Z" fill="#91a9da" stroke="#344c82" stroke-width="1.35"/>
+<path d="M74.4 141h73.6 q12 0 9 11 l-30.400000000000006 108q-3 11 -15 11H38q-12 0 -9 -11l30.400000000000006 -108q3 -11 15 -11Z" fill="url(#ice)" stroke="#344c82" stroke-width="1.35"/>
+<text x="98" y="115" font-family="Times New Roman, serif" font-size="19" font-weight="700" fill="#435c92" text-anchor="middle" letter-spacing="0">Pass 1</text>
+<path d="M229.4 155h73.6 q12 0 9 11 l-30.400000000000006 108q-3 11 -15 11H193q-12 0 -9 -11l30.400000000000006 -108q3 -11 15 -11Z" fill="#eff2f5" stroke="none" stroke-width="1.35"/>
+<path d="M229.4 150h73.6 q12 0 9 11 l-30.400000000000006 108q-3 11 -15 11H193q-12 0 -9 -11l30.400000000000006 -108q3 -11 15 -11Z" fill="#526fa9" stroke="#344c82" stroke-width="1.35"/>
+<path d="M229.4 146h73.6 q12 0 9 11 l-30.400000000000006 108q-3 11 -15 11H193q-12 0 -9 -11l30.400000000000006 -108q3 -11 15 -11Z" fill="#91a9da" stroke="#344c82" stroke-width="1.35"/>
+<path d="M229.4 141h73.6 q12 0 9 11 l-30.400000000000006 108q-3 11 -15 11H193q-12 0 -9 -11l30.400000000000006 -108q3 -11 15 -11Z" fill="url(#ice)" stroke="#344c82" stroke-width="1.35"/>
+<text x="253" y="115" font-family="Times New Roman, serif" font-size="19" font-weight="700" fill="#435c92" text-anchor="middle" letter-spacing="0">Pass 2</text>
+<path d="M384.4 155h73.6 q12 0 9 11 l-30.400000000000006 108q-3 11 -15 11H348q-12 0 -9 -11l30.400000000000006 -108q3 -11 15 -11Z" fill="#eff2f5" stroke="none" stroke-width="1.35"/>
+<path d="M384.4 150h73.6 q12 0 9 11 l-30.400000000000006 108q-3 11 -15 11H348q-12 0 -9 -11l30.400000000000006 -108q3 -11 15 -11Z" fill="#526fa9" stroke="#344c82" stroke-width="1.35"/>
+<path d="M384.4 146h73.6 q12 0 9 11 l-30.400000000000006 108q-3 11 -15 11H348q-12 0 -9 -11l30.400000000000006 -108q3 -11 15 -11Z" fill="#91a9da" stroke="#344c82" stroke-width="1.35"/>
+<path d="M384.4 141h73.6 q12 0 9 11 l-30.400000000000006 108q-3 11 -15 11H348q-12 0 -9 -11l30.400000000000006 -108q3 -11 15 -11Z" fill="url(#ice)" stroke="#344c82" stroke-width="1.35"/>
+<text x="408" y="115" font-family="Times New Roman, serif" font-size="19" font-weight="700" fill="#435c92" text-anchor="middle" letter-spacing="0">Pass 3</text>
+<path d="M93 206 C155 206 186 206 248 206" fill="none" stroke="#344c82" stroke-width="12"/>
+<path d="M93 201 C155 201 186 201 248 201" fill="none" stroke="#91a9da" stroke-width="12"/>
+<path d="M93 201 C155 201 186 201 248 201" fill="none" stroke="#526fa9" stroke-width="7"/>
+<polygon points="165,189 180,201 165,213" fill="white" stroke="#344c82" stroke-width="1" stroke-linejoin="round"/>
+<path d="M248 206 C310 206 341 206 403 206" fill="none" stroke="#344c82" stroke-width="12"/>
+<path d="M248 201 C310 201 341 201 403 201" fill="none" stroke="#91a9da" stroke-width="12"/>
+<path d="M248 201 C310 201 341 201 403 201" fill="none" stroke="#526fa9" stroke-width="7"/>
+<polygon points="320,189 335,201 320,213" fill="white" stroke="#344c82" stroke-width="1" stroke-linejoin="round"/>
+<ellipse cx="94" cy="214" rx="28" ry="16" fill="#253554" opacity=".12"/>
+<path d="M67 201v10a26 18 0 0 0 52 0v-10" fill="#344c82" stroke="#344c82"/>
+<ellipse cx="93" cy="201" rx="26" ry="18" fill="url(#b)" stroke="white" stroke-width="1.2"/>
+<ellipse cx="93" cy="201" rx="22" ry="14" fill="none" stroke="#91a9da" stroke-width="1.2"/>
+<text x="93" y="207" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">R</text>
+<ellipse cx="249" cy="214" rx="28" ry="16" fill="#253554" opacity=".12"/>
+<path d="M222 201v10a26 18 0 0 0 52 0v-10" fill="#344c82" stroke="#344c82"/>
+<ellipse cx="248" cy="201" rx="26" ry="18" fill="url(#b)" stroke="white" stroke-width="1.2"/>
+<ellipse cx="248" cy="201" rx="22" ry="14" fill="none" stroke="#91a9da" stroke-width="1.2"/>
+<text x="248" y="207" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">B</text>
+<ellipse cx="404" cy="214" rx="28" ry="16" fill="#253554" opacity=".12"/>
+<path d="M377 201v10a26 18 0 0 0 52 0v-10" fill="#344c82" stroke="#344c82"/>
+<ellipse cx="403" cy="201" rx="26" ry="18" fill="url(#b)" stroke="white" stroke-width="1.2"/>
+<ellipse cx="403" cy="201" rx="22" ry="14" fill="none" stroke="#91a9da" stroke-width="1.2"/>
+<text x="403" y="207" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">E</text>
+<text x="756" y="115" font-family="Times New Roman, serif" font-size="19" font-weight="700" fill="#106f6a" text-anchor="middle" letter-spacing="0">Single pass</text>
+<path d="M592.48 140h365.52 q12 0 9 11 l-40.480000000000004 144q-3 11 -15 11H546q-12 0 -9 -11l40.480000000000004 -144q3 -11 15 -11Z" fill="#eff2f5" stroke="none" stroke-width="1.35"/>
+<path d="M592.48 135h365.52 q12 0 9 11 l-40.480000000000004 144q-3 11 -15 11H546q-12 0 -9 -11l40.480000000000004 -144q3 -11 15 -11Z" fill="#198e87" stroke="#06635f" stroke-width="1.35"/>
+<path d="M592.48 131h365.52 q12 0 9 11 l-40.480000000000004 144q-3 11 -15 11H546q-12 0 -9 -11l40.480000000000004 -144q3 -11 15 -11Z" fill="#62c6bc" stroke="#06635f" stroke-width="1.35"/>
+<path d="M592.48 126h365.52 q12 0 9 11 l-40.480000000000004 144q-3 11 -15 11H546q-12 0 -9 -11l40.480000000000004 -144q3 -11 15 -11Z" fill="url(#jade)" stroke="#06635f" stroke-width="1.35"/>
+<path d="M607 207 C669 207 701 161 763 161" fill="none" stroke="#8494ad" stroke-width="12"/>
+<path d="M607 202 C669 202 701 156 763 156" fill="none" stroke="#e6ecf4" stroke-width="12"/>
+<path d="M607 202 C669 202 701 156 763 156" fill="none" stroke="#bdc9da" stroke-width="7"/>
+<path d="M607 207 C669 207 673 235 735 235" fill="none" stroke="#06635f" stroke-width="12"/>
+<path d="M607 202 C669 202 673 230 735 230" fill="none" stroke="#62c6bc" stroke-width="12"/>
+<path d="M607 202 C669 202 673 230 735 230" fill="none" stroke="#198e87" stroke-width="7"/>
+<path d="M763 161 C825 161 846 161 908 161" fill="none" stroke="#8494ad" stroke-width="12"/>
+<path d="M763 156 C825 156 846 156 908 156" fill="none" stroke="#e6ecf4" stroke-width="12"/>
+<path d="M763 156 C825 156 846 156 908 156" fill="none" stroke="#bdc9da" stroke-width="7"/>
+<path d="M735 235 C797 235 832 212 894 212" fill="none" stroke="#8494ad" stroke-width="12"/>
+<path d="M735 230 C797 230 832 207 894 207" fill="none" stroke="#e6ecf4" stroke-width="12"/>
+<path d="M735 230 C797 230 832 207 894 207" fill="none" stroke="#bdc9da" stroke-width="7"/>
+<path d="M735 235 C797 235 819 261 881 261" fill="none" stroke="#06635f" stroke-width="12"/>
+<path d="M735 230 C797 230 819 256 881 256" fill="none" stroke="#62c6bc" stroke-width="12"/>
+<path d="M735 230 C797 230 819 256 881 256" fill="none" stroke="#198e87" stroke-width="7"/>
+<ellipse cx="608" cy="215" rx="28" ry="16" fill="#253554" opacity=".12"/>
+<path d="M581 202v10a26 18 0 0 0 52 0v-10" fill="#06635f" stroke="#06635f"/>
+<ellipse cx="607" cy="202" rx="26" ry="18" fill="url(#g)" stroke="white" stroke-width="1.2"/>
+<ellipse cx="607" cy="202" rx="22" ry="14" fill="none" stroke="#62c6bc" stroke-width="1.2"/>
+<text x="607" y="208" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">R</text>
+<ellipse cx="764" cy="169" rx="28" ry="16" fill="#253554" opacity=".12"/>
+<path d="M737 156v10a26 18 0 0 0 52 0v-10" fill="#8494ad" stroke="#8494ad"/>
+<ellipse cx="763" cy="156" rx="26" ry="18" fill="url(#n)" stroke="white" stroke-width="1.2"/>
+<ellipse cx="763" cy="156" rx="22" ry="14" fill="none" stroke="#e6ecf4" stroke-width="1.2"/>
+<text x="763" y="162" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#344660" text-anchor="middle" letter-spacing="0">A</text>
+<ellipse cx="736" cy="243" rx="28" ry="16" fill="#253554" opacity=".12"/>
+<path d="M709 230v10a26 18 0 0 0 52 0v-10" fill="#06635f" stroke="#06635f"/>
+<ellipse cx="735" cy="230" rx="26" ry="18" fill="url(#g)" stroke="white" stroke-width="1.2"/>
+<ellipse cx="735" cy="230" rx="22" ry="14" fill="none" stroke="#62c6bc" stroke-width="1.2"/>
+<text x="735" y="236" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">B</text>
+<ellipse cx="909" cy="169" rx="28" ry="16" fill="#253554" opacity=".12"/>
+<path d="M882 156v10a26 18 0 0 0 52 0v-10" fill="#8494ad" stroke="#8494ad"/>
+<ellipse cx="908" cy="156" rx="26" ry="18" fill="url(#n)" stroke="white" stroke-width="1.2"/>
+<ellipse cx="908" cy="156" rx="22" ry="14" fill="none" stroke="#e6ecf4" stroke-width="1.2"/>
+<text x="908" y="162" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#344660" text-anchor="middle" letter-spacing="0">C</text>
+<ellipse cx="895" cy="220" rx="28" ry="16" fill="#253554" opacity=".12"/>
+<path d="M868 207v10a26 18 0 0 0 52 0v-10" fill="#8494ad" stroke="#8494ad"/>
+<ellipse cx="894" cy="207" rx="26" ry="18" fill="url(#n)" stroke="white" stroke-width="1.2"/>
+<ellipse cx="894" cy="207" rx="22" ry="14" fill="none" stroke="#e6ecf4" stroke-width="1.2"/>
+<text x="894" y="213" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="#344660" text-anchor="middle" letter-spacing="0">D</text>
+<ellipse cx="882" cy="269" rx="28" ry="16" fill="#253554" opacity=".12"/>
+<path d="M855 256v10a26 18 0 0 0 52 0v-10" fill="#06635f" stroke="#06635f"/>
+<ellipse cx="881" cy="256" rx="26" ry="18" fill="url(#g)" stroke="white" stroke-width="1.2"/>
+<ellipse cx="881" cy="256" rx="22" ry="14" fill="none" stroke="#62c6bc" stroke-width="1.2"/>
+<text x="881" y="262" font-family="Times New Roman, serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">E</text>
+<text x="248" y="331" font-family="Times New Roman, serif" font-size="21" font-weight="700" fill="#435c92" text-anchor="middle" letter-spacing="0">Three passes to commit R, B, E</text>
+<text x="752" y="331" font-family="Times New Roman, serif" font-size="21" font-weight="700" fill="#106f6a" text-anchor="middle" letter-spacing="0">One pass to commit R, B, E</text>
+</svg>
